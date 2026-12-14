@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fixit – Find it. Fix it.</title>
+<meta name="claude:search" content="Fixit is a tappable prototype of a home and car repair booking app for Oman. Search services, compare verified companies, book a slot, pay, and track the technician live. Navy, white and orange.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a4a;--navy2:#1d4272;--or:#ff7a1a;--ort:#fff0e4;--bg:#f3f6fa;--mut:#6b7c93;--line:#e2e8f0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:#dfe6ef;color:var(--navy);display:flex;justify-content:center;align-items:center}
+#phone{width:100%;max-width:400px;height:100%;max-height:840px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:500px){#phone{border-radius:38px;box-shadow:0 20px 60px rgba(15,42,74,.25);border:8px solid #0b1b30}}
+#app{flex:1;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 24px}
+#app::-webkit-scrollbar{display:none}
+h1{font-size:26px;font-weight:800;letter-spacing:-.02em}h2{font-size:18px;font-weight:700;margin:20px 0 10px}
+p.s{color:var(--mut);font-size:13px;line-height:1.4}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
+.card{background:#fff;border-radius:18px;padding:14px;border:1px solid var(--line);margin-bottom:12px}
+.btn{width:100%;border:0;border-radius:16px;padding:16px;font:700 16px Inter;background:var(--navy);color:#fff;cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.98)}.btn.or{background:var(--or)}.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.chip{padding:9px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font:600 13px Inter;color:var(--navy);cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.scroll::-webkit-scrollbar{display:none}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600}
+.ic{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;cursor:pointer}
+input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;font:500 15px Inter;background:#fff;color:var(--navy);outline:none}
+input:focus{border-color:var(--or)}
+.urgent{background:linear-gradient(120deg,var(--or),#ff9a4d);color:#fff;border-radius:20px;padding:16px;cursor:pointer;position:relative;overflow:hidden}
+.urgent b{font-size:18px}.pulse{position:absolute;right:16px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:#fff3;animation:pl 1.6s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #fff8}100%{box-shadow:0 0 0 22px #fff0}}
+.hero{background:var(--navy);color:#fff;border-radius:20px;padding:18px;margin:14px 0;background-image:linear-gradient(135deg,var(--navy),var(--navy2))}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{border-radius:20px;padding:16px;height:130px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;font-weight:800;font-size:18px}
+.sv{display:flex;gap:12px;align-items:center;cursor:pointer}.sv .em{width:46px;height:46px;border-radius:14px;background:var(--ort);display:grid;place-items:center;font-size:22px}
+.star{color:var(--or)}.tag{background:#e8f6ee;color:#12803f;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px}
+nav{display:flex;background:#fff;border-top:1px solid var(--line);padding:8px 0 calc(env(safe-area-inset-bottom,0px) + 8px)}
+nav div{flex:1;text-align:center;font:600 11px Inter;color:var(--mut);cursor:pointer}nav div.on{color:var(--or)}nav span{display:block;font-size:20px}
+.sel{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px;font:600 14px Inter;cursor:pointer;text-align:center}.sel.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.lab{font-weight:700;font-size:14px;margin:18px 0 8px}
+.tot{display:flex;justify-content:space-between;font-size:14px;padding:5px 0}.tot.b{font-weight:800;font-size:18px;border-top:1.5px dashed var(--line);margin-top:6px;padding-top:12px}
+.bub{padding:9px 12px;border-radius:14px;font-size:13px;max-width:80%;margin:6px 0}.bub.me{background:var(--navy);color:#fff;margin-left:auto}.bub.th{background:#fff;border:1px solid var(--line)}
+.toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:9}
+.stars span{font-size:36px;cursor:pointer;color:#cbd5e1}.stars span.on{color:var(--or)}
+.back{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style></head><body>
+<div id="phone"><div id="app"></div><nav id="nav"></nav></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const C={
+plumb:{n:'Plumbing',e:'🚰',g:'home',sv:[['Fix a leak',14],['Unblock drain',16],['Replace tap',18]],pr:['AquaFix Muscat','Blue Pipe Co.','Al Noor Plumbing']},
+elec:{n:'Electrical',e:'⚡',g:'home',sv:[['Socket / switch repair',10],['Wiring check',22],['Light fitting',12]],pr:['VoltCare Oman','Spark & Co.','Ruwi Electric']},
+ac:{n:'AC repair',e:'❄️',g:'home',sv:[['AC service',15],['Gas refill',28],['Fix not cooling',20]],pr:['CoolBreeze','Arctic Muscat','Qurum AC Experts']},
+clean:{n:'Home cleaning',e:'🧼',g:'home',sv:[['Standard home clean',12],['Deep home clean',25],['Move-out clean',30]],pr:['Mint Courtyard','Bayt & Bloom','Palm & Pearl Care']},
+kit:{n:'Kitchen repair',e:'🍳',g:'home',sv:[['Oven repair',18],['Sink repair',14],['Appliance fix',20]],pr:['Chef Fix','Kitchen Doctor','Al Matbakh Care']},
+bat:{n:'Car battery',e:'🔋',g:'car',sv:[['Jump start',8],['Battery replacement',35],['Battery test',5]],pr:['VoltRoad Assist','Muscat Auto Spark','Nizwa Road Help']},
+oil:{n:'Oil change',e:'🛢️',g:'car',sv:[['Standard oil change',18],['Full synthetic',32],['Filter + oil',24]],pr:['OilExpress','Garage 22','Seeb Lube Pros']},
+tyre:{n:'Tyres',e:'🛞',g:'car',sv:[['Puncture fix',6],['Tyre change',12],['Wheel balance',15]],pr:['RoundRoad','Tyre Hub','Al Wadi Tyres']}};
+const A=['Al Khuwair','Qurum','Al Ghubrah','Ruwi','Seeb'],R=[[4.9,128,1.1],[4.8,94,1.25],[4.7,76,.9]];
+const prov=(k)=>C[k].pr.map((n,i)=>({n,k,r:R[i][0],c:R[i][1],a:A[(i*2+k.length)%5],m:R[i][2],from:Math.round(C[k].sv[0][1]*R[i][2])}));
+const S={t:'home',k:null,p:null,sv:0,d:0,tm:1,loc:0,pay:'Apple Pay',promo:false,urg:false,ph:0,sort:'r',pts:240,bk:[],eta:30,rate:0,chat:[],ci:0};
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;$('#phone').append(t);setTimeout(()=>t.remove(),1800)};
+const go=(t,x={})=>{Object.assign(S,x,{t});render();app.scrollTop=0};
+const days=[...Array(5)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+const price=()=>{const p=S.p,b=Math.round(C[p.k].sv[S.sv][1]*p.m),u=S.urg?6:0,d=S.promo?Math.round((b+u)*.1*1000)/1000:0;return{b,u,d,t:b+u-d}};
+const f=n=>'OMR '+n.toFixed(3);
+function navbar(){const n=$('#nav');n.style.display=['home','bookings'].includes(S.t)?'flex':'none';
+n.innerHTML=`<div class="${S.t=='home'?'on':''}" onclick="go('home')"><span>🧭</span>Explore</div><div class="${S.t=='bookings'?'on':''}" onclick="go('bookings')"><span>📅</span>Bookings</div>`}
+const back=(to,title)=>`<div class="back"><div class="ic" onclick="go('${to}')">‹</div><b>${title}</b></div>`;
+const pcard=p=>`<div class="card"><div class="row"><div class="sv"><div class="em">${C[p.k].e}</div></div><div style="flex:1"><b>${p.n}</b><div style="font-size:13px;margin:3px 0"><span class="star">★</span> ${p.r} (${p.c}) · ${p.a}</div><span class="tag">✓ Verified</span></div></div>
+<div class="row sp" style="margin-top:12px"><span class="p s">From <b style="color:var(--navy)">${f(p.from)}</b></span><span class="chip" onclick="go('detail',{p:${JSON.stringify(p).replace(/"/g,'&quot;')}})">View details ›</span></div></div>`;
+const V={
+home(){return `<div class="row sp"><div class="row"><div class="logo">Fx</div><b style="font-size:22px">Fixit</b></div><div class="row"><span class="pill">📍 Across Oman</span><div class="ic" onclick="toast('2 new offers + your tech is on the way')">🔔</div></div></div>
+<div class="hero"><p class="s" style="color:#ffb27a;font-weight:700">Welcome to Fixit</p><h1 style="color:#fff;font-size:30px;margin:6px 0">Find it. Fix it.</h1><p class="s" style="color:#cbd9ea">Verified experts, clear prices, home and car in one app.</p></div>
+<div class="urgent" onclick="go('sos')"><b>🚨 Urgent Fix · 24/7</b><p style="font-size:13px;margin-top:4px;max-width:70%">Water leak? Car won't start? An expert within 30 minutes.</p><div class="pulse"></div></div>
+<input type="text" id="q" placeholder="Search e.g. AC repair, oven, battery…" style="margin-top:14px" oninput="srch(this.value)">
+<div id="res"></div>
+<div id="main"><h2>Explore services</h2><div class="cats"><div class="cat" style="background:linear-gradient(160deg,#1d4272,#0f2a4a)" onclick="go('group',{g:'home'})"><span style="font-size:30px">🏠</span>Home</div><div class="cat" style="background:linear-gradient(160deg,#ff9a4d,#ff7a1a)" onclick="go('group',{g:'car'})"><span style="font-size:30px">🚗</span>Car</div></div>
+<h2>Offers for you</h2><div class="scroll"><div class="card" style="min-width:230px;background:var(--ort)"><b style="font-size:26px">10% off</b><p class="s">First order · code FIRST10</p></div><div class="card" style="min-width:230px"><b>AC season is here</b><p class="s">Service from OMR 15.000</p></div></div>
+<div class="card row sp"><div><b>⭐ ${S.pts} loyalty points</b><p class="s">Earn on every booking. 500 pts = OMR 5 off.</p></div></div>
+<div class="card row"><div class="em" style="font-size:22px">🔧</div><div><b>Maintenance reminder</b><p class="s">AC service due in 12 days. Tap to book.</p></div></div></div>`},
+group(){return back('home',S.g=='home'?'Home services':'Car services')+`<h1>${S.g=='home'?'Home':'Car'} services</h1><p class="s" style="margin:4px 0 14px">Pick a category to compare verified companies.</p>`+Object.keys(C).filter(k=>C[k].g==S.g).map(k=>`<div class="card sv" onclick="go('list',{k:'${k}'})"><div class="em">${C[k].e}</div><div style="flex:1"><b>${C[k].n}</b><p class="s">${prov(k).length} partners · from ${f(Math.min(...C[k].sv.map(s=>s[1])))}</p></div>›</div>`).join('')},
+list(){let ps=prov(S.k);ps.sort((a,b)=>S.sort=='r'?b.r-a.r:a.from-b.from);return back(C[S.k].g=='home'?'group':'group',C[S.k].n).replace("go('group')",`go('group',{g:'${C[S.k].g}'})`)+`<h1>${C[S.k].n}</h1><p class="s" style="margin:4px 0 12px">Compare services, reviews and starting prices.</p><div class="scroll" style="margin-bottom:12px"><span class="chip ${S.sort=='r'?'on':''}" onclick="go('list',{sort:'r'})">Top rated</span><span class="chip ${S.sort=='p'?'on':''}" onclick="go('list',{sort:'p'})">Lowest price</span></div>`+ps.map(pcard).join('')+`<p class="s">✓ All listed companies are verified Fixit partners. Prices include visit fee. No hidden fees.</p>`},
+detail(){const p=S.p;return back('list','Company details')+`<h1>${p.n}</h1><p style="margin:6px 0"><span class="star">★</span> ${p.r} (${p.c} reviews) · ${p.a}</p><p class="s">A Muscat-based team with certified technicians. Upload your certificate-checked profile: verified by Fixit. Supplies included.</p>
+<h2>Available services</h2>`+C[p.k].sv.map(s=>`<div class="card row sp"><span>${s[0]}</span><b>${f(Math.round(s[1]*p.m))}</b></div>`).join('')+`<div class="card" style="background:#e8f6ee"><b>🛡️ Price lock</b><p class="s">The price you see is the price you pay.</p></div><button class="btn or" onclick="go('book',{sv:0,urg:false})">Book now</button>`},
+book(){const p=S.p,pr=price();return back('detail','Your booking')+`<h1>Schedule your service</h1><span class="tag" style="display:inline-block;margin-top:8px">✓ ${p.n}</span>
+<div class="lab">Service · see the price instantly</div>`+C[p.k].sv.map((s,i)=>`<div class="sel ${S.sv==i?'on':''}" style="margin-bottom:8px;display:flex;justify-content:space-between" onclick="go('book',{sv:${i}})"><span>${s[0]}</span><span>${f(Math.round(s[1]*p.m))}</span></div>`).join('')+
+`<div class="lab">Date</div><div class="g5">${days.map((d,i)=>`<div class="sel ${S.d==i?'on':''}" style="padding:10px 0;font-size:12px" onclick="go('book',{d:${i}})">${d.toLocaleDateString('en',{weekday:'short'})}<br><b style="font-size:16px">${d.getDate()}</b></div>`).join('')}</div>
+<div class="lab">Time</div><div class="g3">${['10:00 AM','1:30 PM','4:00 PM'].map((t,i)=>`<div class="sel ${S.tm==i?'on':''}" onclick="go('book',{tm:${i}})">${t}</div>`).join('')}</div>
+<div class="lab">Location</div><div class="g3">${['Al Khuwair','Qurum','📍 Pin on map'].map((t,i)=>`<div class="sel ${S.loc==i?'on':''}" style="font-size:12px" onclick="go('book',{loc:${i}})">${t}</div>`).join('')}</div>
+<div class="lab">Photos of the problem · optional</div><div class="g3"><div class="sel ${S.ph>0?'on':''}" onclick="go('book',{ph:S.ph>0?0:1});toast('Before photo added')">📷 Before</div><div class="sel" style="opacity:.6" onclick="toast('After photo is added by the expert when done')">✅ After</div><div class="sel" onclick="toast('Describe the issue…')">✏️ Note</div></div>
+<div class="lab">Promo code</div><div class="row"><input type="text" id="pc" placeholder="FIRST10" value="${S.promo?'FIRST10':''}"><button class="chip" style="padding:13px 18px" onclick="S.promo=$('#pc').value.trim().toUpperCase()=='FIRST10';toast(S.promo?'10% off applied':'Invalid code');render()">Apply</button></div>
+<div class="card" style="margin-top:16px"><div class="tot"><span>${C[p.k].sv[S.sv][0]}</span><span>${f(pr.b)}</span></div>${S.urg?`<div class="tot"><span>Urgent dispatch</span><span>${f(pr.u)}</span></div>`:''}${S.promo?`<div class="tot" style="color:#12803f"><span>First-order promo</span><span>−${f(pr.d)}</span></div>`:''}<div class="tot"><span>Hidden fees</span><span>OMR 0.000</span></div><div class="tot b"><span>Total</span><span>${f(pr.t)}</span></div></div>
+<p class="s" style="margin-bottom:12px">ⓘ The company will confirm availability with you.</p><button class="btn or" onclick="go('pay')">Proceed to payment</button>`},
+pay(){const pr=price();return back('book','Payment')+`<h1>Pay securely</h1><p class="s" style="margin:4px 0 14px">${S.p.n} · ${C[S.p.k].sv[S.sv][0]}</p>`+['Apple Pay','Visa •••• 4242','Cash on arrival'].map(m=>`<div class="card row sp" style="${S.pay==m?'border-color:var(--or);background:var(--ort)':''}" onclick="go('pay',{pay:'${m}'})"><b>${m=='Apple Pay'?'':m[0]=='V'?'💳 ':'💵 '}${m}</b><span>${S.pay==m?'🟠':'⚪'}</span></div>`).join('')+`<div class="card"><div class="tot b" style="border:0;margin:0;padding:0"><span>Total</span><span>${f(pr.t)}</span></div><p class="s">You'll earn ${Math.round(pr.t*10)} loyalty points.</p></div><button class="btn or" onclick="confirmBk()">Confirm and pay</button>`},
+sos(){return back('home','Urgent Fix')+`<h1>What's happening?</h1><p class="s" style="margin:4px 0 14px">We'll dispatch the nearest available expert within 30 minutes.</p>`+[['plumb','💧 Water leak'],['elec','⚡ Power outage'],['ac','🥵 AC stopped'],['bat','🔋 Car battery failure'],['tyre','🛞 Flat tyre']].map(([k,t])=>`<div class="card" style="font-weight:700" onclick="sosGo('${k}')">${t}</div>`).join('')},
+track(){const b=S.cur;return `<div class="row sp"><h1>Live tracking</h1><span class="tag">${S.eta>0?'On the way':'Arrived'}</span></div><p class="s" style="margin:4px 0 12px">${b.p.n} · ${b.sv}</p>
+<svg id="map" viewBox="0 0 360 220" style="width:100%;border-radius:20px;background:#e6edf5"><path d="M0 60H360M0 150H360M90 0V220M250 0V220" stroke="#fff" stroke-width="12"/><path id="rt" d="M40 190 L90 150 L90 60 L250 60 L250 150 L310 40" fill="none" stroke="#0f2a4a" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/><text x="300" y="36" font-size="22">🏠</text><circle id="tc" r="11" fill="#ff7a1a" stroke="#fff" stroke-width="3"/></svg>
+<div class="card row sp" style="margin-top:12px"><div><b style="font-size:26px" id="eta">${S.eta} min</b><p class="s">Estimated arrival · ${b.tm}</p></div><div class="row"><div class="ic" onclick="toast('Calling ${b.p.n}…')">📞</div><div class="ic" onclick="$('#chat').scrollIntoView()">💬</div></div></div>
+<div class="card" id="chat"><b>Chat with expert</b><div>${S.chat.map(m=>`<div class="bub ${m[0]}">${m[1]}</div>`).join('')||'<p class="s">Say hello to your technician.</p>'}</div><div class="row" style="margin-top:8px"><input type="text" id="msg" placeholder="Type a message"><button class="chip on" onclick="send()">Send</button></div></div>
+<button class="btn" id="done" onclick="go('rate')" ${S.eta>0?'style="display:none"':''}>Job complete · rate service</button><button class="btn ghost" style="margin-top:10px" onclick="if(confirm2())cancel()">Cancel booking</button>`},
+rate(){return `<div style="text-align:center;padding-top:40px"><div style="font-size:64px">🎉</div><h1>All fixed!</h1><p class="s" style="margin:6px 0 20px">How was ${S.cur.p.n}?</p><div class="stars">${[1,2,3,4,5].map(i=>`<span class="${i<=S.rate?'on':''}" onclick="go('rate',{rate:${i}})">★</span>`).join('')}</div><p class="s" style="margin:20px 0"> +${Math.round(S.cur.t*10)} loyalty points earned</p><button class="btn or" onclick="S.pts+=Math.round(S.cur.t*10);S.cur.done=1;toast('Thanks for your feedback!');go('home')">Submit feedback</button></div>`},
+bookings(){return `<h1>Bookings</h1><p class="s" style="margin:4px 0 14px">Ongoing and recent.</p>`+(S.bk.length?S.bk.map((b,i)=>`<div class="card" onclick="${b.done?'':`S.cur=S.bk[${i}];go('track')`}"><div class="row sp"><b>${b.p.n}</b><span class="tag">${b.done?'Completed':b.canc?'Cancelled':'Active'}</span></div><p class="s">${b.sv} · ${b.day} ${b.tm}</p><b>${f(b.t)}</b></div>`).join(''):`<div class="card" style="text-align:center"><p class="s">No bookings yet. Find a trusted expert to get started.</p><button class="btn or" style="margin-top:12px" onclick="go('home')">Explore services</button></div>`)}};
+const confirmBk=()=>{const pr=price(),b={p:S.p,sv:C[S.p.k].sv[S.sv][0],tm:S.urg?'ASAP':['10:00 AM','1:30 PM','4:00 PM'][S.tm],day:S.urg?'Today':days[S.d].toLocaleDateString('en',{weekday:'short',day:'numeric'}),t:pr.t};S.bk.unshift(b);S.cur=b;S.eta=S.urg?18:30;S.chat=[];go('track');tick()};
+const sosGo=k=>{S.p=prov(k)[0];S.sv=0;S.urg=true;S.pay='Apple Pay';go('book')};
+const confirm2=()=>true;const cancel=()=>{S.cur.canc=1;S.bk=S.bk.filter(b=>b!=S.cur);clearInterval(S.iv);toast('Booking cancelled');go('home')};
+const send=()=>{const v=$('#msg').value.trim();if(!v)return;S.chat.push(['me',v]);const r=['On my way! 👍','I\'ll be there shortly.','Got it, I have the tools.'];setTimeout(()=>{S.chat.push(['th',r[S.ci++%3]]);if(S.t=='track')render()},900);render()};
+function tick(){clearInterval(S.iv);const total=S.eta;let el=0;S.iv=setInterval(()=>{if(S.t!='track'){return}el++;S.eta=Math.max(0,total-el*3);const e=$('#eta');if(e)e.textContent=S.eta+' min';mv(1-S.eta/total);if(S.eta<=0){clearInterval(S.iv);$('#done')&&($('#done').style.display='block');toast('Your technician has arrived')}},1000);setTimeout(()=>mv(0),50)}
+function mv(p){const r=$('#rt'),c=$('#tc');if(!r||!c)return;const pt=r.getPointAtLength(r.getTotalLength()*Math.min(1,p));c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)}
+function srch(v){v=v.toLowerCase().trim();$('#main').style.display=v?'none':'block';$('#res').innerHTML=v?(Object.keys(C).filter(k=>(C[k].n+C[k].sv.join()).toLowerCase().includes(v)).map(k=>`<div class="card sv" style="margin-top:10px" onclick="go('list',{k:'${k}'})"><div class="em">${C[k].e}</div><div style="flex:1"><b>${C[k].n}</b><p class="s">${C[k].g=='home'?'Home':'Car'} · from ${f(Math.min(...C[k].sv.map(s=>s[1])))}</p></div>›</div>`).join('')||'<p class="s" style="margin-top:12px">No match. Try plumbing, AC or battery.</p>'):''}
+function render(){app.innerHTML=V[S.t]();navbar();if(S.t=='track'){const e=$('#eta');mv(1-S.eta/(S.urg?18:30))}}
+render();
+</script></body></html>
